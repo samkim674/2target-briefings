@@ -126,7 +126,7 @@ const TOP = 1.8, BOT = 6.05;
     const y = TOP + 0.55 + i * 0.36, col = c > 0 ? UP : c < 0 ? DN : BROWN;
     t(s, sy, { x: M, y, w: 1.4, h: 0.36, fontFace: HF, fontSize: 12.5, bold: true, color: INK, valign: "middle" });
     t(s, p, { x: M + 1.4, y, w: 2.0, h: 0.36, fontSize: 12.5, color: INK, align: "right", valign: "middle" });
-    t(s, (c > 0 ? "▲ " : c < 0 ? "▼ " : "– ") + Math.abs(c).toFixed(2) + "%", { x: M + 3.5, y, w: lw - 3.5, h: 0.36, fontSize: 12.5, bold: true, color: col, align: "right", valign: "middle" });
+    t(s, c == null ? "—" : (c > 0 ? "▲ " : c < 0 ? "▼ " : "– ") + Math.abs(c).toFixed(2) + "%", { x: M + 3.5, y, w: lw - 3.5, h: 0.36, fontSize: 12.5, bold: true, color: col, align: "right", valign: "middle" });
     rule(s, M, y + 0.36, lw, SOFT);
   });
   t(s, L.wNote, { x: M, y: TOP + 3.55, w: lw, h: 0.6, fontSize: 10.5, italic: true, color: BROWN, valign: "top" });
