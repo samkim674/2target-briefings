@@ -44,7 +44,9 @@ for t,s,g in sigs:
 ticks=[i for i,r in enumerate(rows) if int(r[0]-t0)%(3*3600)==0]
 ax.set_xticks(ticks); ax.set_xticklabels([(dt.datetime.utcfromtimestamp(rows[i][0])+KST).strftime("%H:%M") for i in ticks],fontsize=7)
 ax.tick_params(axis="y",labelsize=7); ax.yaxis.tick_right()
-ax.set_xlim(-2,n+12); ax.set_ylim(45900,48900)
+ax.set_xlim(-2,n+12)
+lo_=min(r[3] for r in rows); hi_=max(r[2] for r in rows); rg_=hi_-lo_
+ax.set_ylim(*(cfg["ylim"] if cfg and cfg.get("ylim") else (lo_-rg_*0.14, hi_+rg_*0.08)))
 for s in ["top","left"]: ax.spines[s].set_visible(False)
 ax.spines["right"].set_color("#D1D5DB"); ax.spines["bottom"].set_color("#D1D5DB")
 ax.grid(axis="y",color="#F3F4F6",lw=0.6)
